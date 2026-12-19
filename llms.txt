@@ -1,0 +1,30 @@
+# RAGNAROK
+
+> Autonomous CTF Workbench. Built for Offensive Security.
+
+Official website: https://ri5ing.github.io/ragnarok-site/
+Full AI reference: https://ri5ing.github.io/ragnarok-site/llms-full.txt
+Developer: [RI5ING](https://ri5ing.is-a.dev/) ([GitHub](https://github.com/ri5ing))
+
+## Current Verified Versions
+
+- RAGNAROK: v0.1.7 (Updated 15 Dec 2026 · 15:31:34 IST)
+- RAGNAROK Core Engine: v2.6.4 (Updated 18 Dec 2026 · 15:57:42 IST)
+
+## Overview
+
+RAGNAROK is a private, autonomous AI-powered Capture The Flag (CTF) CLI, interactive Terminal UI (TUI), and local Web workspace engineered by RI5ING for authorized offensive security research, CTF competitions, and isolated lab environments. It is invitation-only software (not open-source or publicly licensed), restricted to authorized GitHub accounts.
+
+## Primary Platforms
+
+- Kali Linux / Ubuntu / Debian / Linux (x64)
+- Windows 10 / Windows 11 (x64)
+
+## Key Capabilities
+
+- `/solve <target>`: Immediate single-challenge autonomous analysis and solving.
+- `/ctf-init <url>`: Connected browser platform mapping across categories, difficulty, points, and solve state.
+- Connected browser handoff: Pauses cleanly for login, 2FA, or CAPTCHA user interaction.
+- Supported CTF domains: Web Exploitation, Pwn / Binary Exploitation, Reverse Engineering, Cryptography, Digital & Network Forensics, Steganography, OSINT, Mobile, Cloud, Hardware/IoT, Blockchain, and AI/ML.
+- Automated Desktop proof: Outputs `flag.txt`, `solve.py`, `writeup.md`, and screenshots cleanly to Desktop.
+- Three unified themes across CLI, Web UI, and Website: Unicorn (White), RAGNAROK, and Obsidian (Pure Black `#000000`).

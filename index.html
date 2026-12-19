@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="unicorn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAGNAROK — Autonomous CTF Workbench. Built for Offensive Security.</title>
+  <meta name="description" content="RAGNAROK is an autonomous AI-powered CTF CLI, TUI & Web security workbench by RI5ING for Kali Linux, Ubuntu, and Windows (x64). Features /solve, /ctf-init, browser handoff, multi-category tool orchestration, and reproducible Desktop writeups." />
+  <meta name="keywords" content="RAGNAROK, RAGNAROK CTF, Autonomous CTF Workbench, Offensive Security CLI, AI CTF Solver, RAGNAROK Core Engine, Kali Linux CTF Tool, Windows CTF TUI, Web Exploitation Automation, Binary Exploitation Pwn, Reverse Engineering, Forensics, RI5ING" />
+  <meta name="author" content="RI5ING" />
+  <meta name="application-name" content="RAGNAROK" />
+  <meta name="apple-mobile-web-app-title" content="RAGNAROK" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://ri5ing.github.io/ragnarok-site/" />
+  <link rel="alternate" type="text/markdown" title="RAGNAROK LLM & AI Crawler Summary" href="https://ri5ing.github.io/ragnarok-site/llms.txt" />
+
+  <!-- Open Graph / WhatsApp / LinkedIn / Discord / Slack / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="RAGNAROK" />
+  <meta property="og:title" content="RAGNAROK — Autonomous CTF Workbench" />
+  <meta property="og:description" content="Autonomous CTF CLI, TUI &amp; Web workbench by RI5ING for Kali Linux &amp; Windows (x64) — /solve, /ctf-init &amp; verified Desktop proof." />
+  <meta property="og:url" content="https://ri5ing.github.io/ragnarok-site/" />
+  <meta property="og:image" content="https://ri5ing.github.io/ragnarok-site/assets/brand/ragnarok-share-card.jpg" />
+  <meta property="og:image:secure_url" content="https://ri5ing.github.io/ragnarok-site/assets/brand/ragnarok-share-card.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1376" />
+  <meta property="og:image:height" content="768" />
+  <meta property="og:image:alt" content="RAGNAROK TUI Pixel Wordmark Banner — Autonomous CTF Workbench. Built for Offensive Security." />
+
+  <!-- Twitter / X Large Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RAGNAROK — Autonomous CTF Workbench" />
+  <meta name="twitter:description" content="Autonomous CTF CLI, TUI &amp; Web workbench by RI5ING for Kali Linux &amp; Windows (x64) — /solve, /ctf-init &amp; verified Desktop proof." />
+  <meta name="twitter:image" content="https://ri5ing.github.io/ragnarok-site/assets/brand/ragnarok-share-card.jpg" />
+  <meta name="twitter:image:alt" content="RAGNAROK TUI Pixel Wordmark Banner — Autonomous CTF Workbench. Built for Offensive Security." />
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" href="./favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="./assets/brand/favicon-96.png?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/favicon-32.png?v=2" />
+  <link rel="apple-touch-icon" href="./assets/brand/icon-192.png?v=2" />
+  <link rel="manifest" href="./site.webmanifest" />
+
+  <!-- Zero-FOUC Theme Initialization (Unicorn is default first-visit theme) -->
+  <script>
+    (function () {
+      try {
+        var saved = (localStorage.getItem("ragnarok-theme") || "").toLowerCase();
+        var resolved = "unicorn";
+        if (saved === "ragnarok") {
+          resolved = "ragnarok";
+        } else if (saved === "obsidian" || saved === "dark" || saved === "ragnarok-dark") {
+          resolved = "obsidian";
+        }
+        document.documentElement.setAttribute("data-theme", resolved);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "unicorn");
+      }
+    })();
+  </script>
+
+  <!-- Typography with swap & system fallback to eliminate layout shift -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+Runic:wght@400&family=Space+Grotesk:wght@500;700;800&display=swap" />
+  <link rel="stylesheet" href="./assets/css/styles.css?v=17" />
+
+  <!-- Structured Data for Search Engines & AI Discovery (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ri5ing.github.io/ragnarok-site/#website",
+        "name": "RAGNAROK Official Website",
+        "alternateName": "RAGNAROK CTF Workbench",
+        "url": "https://ri5ing.github.io/ragnarok-site/",
+        "description": "Official release portal and documentation site for RAGNAROK — Autonomous CTF Workbench. Built for Offensive Security.",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "https://ri5ing.github.io/ragnarok-site/#person" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://ri5ing.github.io/ragnarok-site/#webpage",
+        "url": "https://ri5ing.github.io/ragnarok-site/",
+        "name": "RAGNAROK — Autonomous CTF Workbench. Built for Offensive Security.",
+        "isPartOf": { "@id": "https://ri5ing.github.io/ragnarok-site/#website" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://ri5ing.github.io/ragnarok-site/assets/brand/ragnarok-share-card.jpg",
+          "width": 1376,
+          "height": 768
+        },
+        "dateModified": "2026-12-18",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ri5ing.github.io/ragnarok-site/#software",
+        "name": "RAGNAROK",
+        "alternateName": "RAGNAROK CTF Workbench",
+        "applicationCategory": "SecurityApplication",
+        "applicationSubCategory": "Capture The Flag & Offensive Security Workbench",
+        "operatingSystem": "Kali Linux, Ubuntu, Debian, Other Linux (x64), Windows 10, Windows 11",
+        "softwareVersion": "0.1.7",
+        "isAccessibleForFree": false,
+        "downloadUrl": "https://ri5ing.github.io/ragnarok-site/#platforms",
+        "screenshot": "https://ri5ing.github.io/ragnarok-site/assets/brand/ragnarok-share-card.jpg",
+        "featureList": [
+          "Direct single-challenge autonomous mode (/solve)",
+          "CTF platform overview and selection mode (/ctf-init)",
+          "Connected browser session with login/2FA/CAPTCHA handoff",
+          "Multi-category support: Web, Pwn, Reverse Engineering, Crypto, Forensics, OSINT, Steganography, Cloud, Mobile, Blockchain, AI/ML",
+          "Independent RAGNAROK Core Engine version tracking and Desktop writeup generation"
+        ],
+        "author": { "@id": "https://ri5ing.github.io/ragnarok-site/#person" },
+        "description": "Autonomous AI-powered CTF solving CLI, TUI, and Web workbench powered by RAGNAROK Core Engine for Kali Linux, Ubuntu, and Windows (x64)."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ri5ing.github.io/ragnarok-site/#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is RAGNAROK?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RAGNAROK is an autonomous AI-powered Capture The Flag (CTF) CLI, TUI, and Web application built on an independent RAGNAROK Core Engine to help security practitioners analyze challenges, run tools, verify flags, and document writeups."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can access RAGNAROK?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RAGNAROK is private, invitation-only software built and maintained by RI5ING—not open-source or publicly licensed for general use. Access is restricted strictly to authorized GitHub accounts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which operating systems are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kali Linux, Ubuntu, Debian, and other x64 Linux distributions alongside Windows 10/11 (x64) are supported with prebuilt release archives."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does RAGNAROK Core Engine updating work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RAGNAROK tracks its application version separately from the underlying RAGNAROK Core Engine, displaying both versions with exact 24-hour IST update timestamps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which CTF categories are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Web Exploitation, Pwn / Binary Exploitation, Reverse Engineering, Cryptography, Digital & Network Forensics, Steganography, OSINT, Mobile Security, Cloud, Hardware/IoT, Blockchain, and AI/ML."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://ri5ing.github.io/ragnarok-site/#person",
+        "name": "RI5ING",
+        "url": "https://ri5ing.is-a.dev/",
+        "sameAs": [
+          "https://github.com/ri5ing"
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <canvas id="red-matrix-bg" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#top" aria-label="RAGNAROK Home">
+        <img src="./assets/brand/ragnarok-logo.png?v=2" alt="RAGNAROK emblem" width="28" height="28" />
+        <svg class="tui-logo tui-logo-nav" viewBox="0 0 63 10" shape-rendering="crispEdges" role="img" aria-label="RAGNAROK">
+          <path class="logo-rag" d="M0 1h7v1h-7z M14 1h1v1h-1z M16 1h7v1h-7z M0 2h7v1h-7z M13 2h2v1h-2z M16 2h7v1h-7z M5 3h2v1h-2z M11 3h4v1h-4z M16 3h2v1h-2z M0 4h7v1h-7z M10 4h5v1h-5z M16 4h2v1h-2z M22 4h1v1h-1z M0 5h7v1h-7z M10 5h2v1h-2z M13 5h2v1h-2z M16 5h2v1h-2z M21 5h2v1h-2z M0 6h2v1h-2z M3 6h3v1h-3z M9 6h2v1h-2z M13 6h2v1h-2z M16 6h7v1h-7z M0 7h2v1h-2z M4 7h3v1h-3z M8 7h2v1h-2z M13 7h2v1h-2z M16 7h7v1h-7z M5 8h2v1h-2z M21 8h2v1h-2z M6 9h1v1h-1z M21 9h1v1h-1z" />
+          <path class="logo-narok" d="M24 0h1v1h-1z M24 1h2v1h-2z M29 1h2v1h-2z M38 1h1v1h-1z M40 1h7v1h-7z M48 1h7v1h-7z M56 1h2v1h-2z M60 1h3v1h-3z M24 2h3v1h-3z M29 2h2v1h-2z M37 2h2v1h-2z M40 2h7v1h-7z M48 2h7v1h-7z M56 2h2v1h-2z M60 2h2v1h-2z M24 3h4v1h-4z M29 3h2v1h-2z M35 3h4v1h-4z M45 3h2v1h-2z M48 3h2v1h-2z M53 3h2v1h-2z M56 3h2v1h-2z M59 3h2v1h-2z M24 4h2v1h-2z M27 4h4v1h-4z M34 4h5v1h-5z M40 4h7v1h-7z M48 4h2v1h-2z M53 4h2v1h-2z M56 4h5v1h-5z M24 5h2v1h-2z M27 5h4v1h-4z M34 5h2v1h-2z M37 5h2v1h-2z M40 5h7v1h-7z M48 5h2v1h-2z M53 5h2v1h-2z M56 5h2v1h-2z M59 5h2v1h-2z M24 6h2v1h-2z M28 6h3v1h-3z M33 6h2v1h-2z M37 6h2v1h-2z M40 6h2v1h-2z M43 6h3v1h-3z M48 6h7v1h-7z M56 6h2v1h-2z M59 6h3v1h-3z M24 7h2v1h-2z M29 7h2v1h-2z M32 7h2v1h-2z M37 7h2v1h-2z M40 7h2v1h-2z M44 7h3v1h-3z M48 7h7v1h-7z M56 7h2v1h-2z M60 7h3v1h-3z M30 8h1v1h-1z M45 8h2v1h-2z M61 8h2v1h-2z M46 9h1v1h-1z M62 9h1v1h-1z" />
+        </svg>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Sections">
+        <a class="nav-link" href="#info">INFO</a>
+        <a class="nav-link" href="#install">01 / INSTALL</a>
+        <a class="nav-link" href="#runtime">02 / RUNTIME</a>
+        <a class="nav-link" href="#platforms">03 / PLATFORMS</a>
+        <a class="nav-link" href="#agent">04 / AGENT</a>
+        <a class="nav-link" href="#themes">05 / THEMES</a>
+        <a class="nav-link" href="#faq">06 / FAQ</a>
+        <a class="nav-link" href="#developer">DEVELOPER / RI5ING</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="theme-switcher">
+          <button
+            id="theme-toggle-btn"
+            class="theme-toggle-btn"
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="nav-theme-menu"
+            aria-label="Select website theme"
+            title="Switch Website Theme: RAGNAROK / UNICORN / OBSIDIAN"
+          >
+            <span id="nav-theme-swatch" class="theme-swatch-dual" data-swatch-theme="unicorn" aria-hidden="true"></span>
+            <span class="theme-toggle-prefix">THEME:</span>
+            <span id="theme-toggle-label">UNICORN</span>
+            <span class="theme-chevron" aria-hidden="true">&#9662;</span>
+          </button>
+          <div id="nav-theme-menu" class="theme-menu" role="menu" aria-label="Theme Selector" hidden>
+            <button class="theme-menu-option mono" type="button" role="menuitemradio" aria-checked="false" data-theme-option="ragnarok">
+              <span class="theme-option-left">
+                <span class="theme-swatch-dual" data-swatch-theme="ragnarok" aria-hidden="true"></span>
+                <span>
+                  <span class="theme-option-name">RAGNAROK</span>
+                  <span class="theme-option-sub">Crimson &amp; Fiery Orange</span>
+                </span>
+              </span>
+              <span class="theme-option-active-tag" data-active-label="ragnarok" hidden>ACTIVE</span>
+            </button>
+            <button class="theme-menu-option mono" type="button" role="menuitemradio" aria-checked="true" data-theme-option="unicorn">
+              <span class="theme-option-left">
+                <span class="theme-swatch-dual" data-swatch-theme="unicorn" aria-hidden="true"></span>
+                <span>
+                  <span class="theme-option-name">UNICORN</span>
+                  <span class="theme-option-sub">Default White Brutalist</span>
+                </span>
+              </span>
+              <span class="theme-option-active-tag" data-active-label="unicorn">ACTIVE</span>
+            </button>
+            <button class="theme-menu-option mono" type="button" role="menuitemradio" aria-checked="false" data-theme-option="obsidian">
+              <span class="theme-option-left">
+                <span class="theme-swatch-dual" data-swatch-theme="obsidian" aria-hidden="true"></span>
+                <span>
+                  <span class="theme-option-name">OBSIDIAN</span>
+                  <span class="theme-option-sub">Purple-Black &amp; Violet</span>
+                </span>
+              </span>
+              <span class="theme-option-active-tag" data-active-label="obsidian" hidden>ACTIVE</span>
+            </button>
+          </div>
+        </div>
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle mono" type="button" aria-expanded="false" aria-controls="mobile-drawer">MENU</button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a class="nav-link" href="#info">INFO</a>
+      <a class="nav-link" href="#install">01 / INSTALL</a>
+      <a class="nav-link" href="#runtime">02 / RUNTIME</a>
+      <a class="nav-link" href="#platforms">03 / PLATFORMS</a>
+      <a class="nav-link" href="#agent">04 / AGENT</a>
+      <a class="nav-link" href="#themes">05 / THEMES</a>
+      <a class="nav-link" href="#faq">06 / FAQ</a>
+      <a class="nav-link" href="#developer">DEVELOPER / RI5ING</a>
+      <div class="mobile-theme-row" role="group" aria-label="Select Theme">
+        <button class="mobile-theme-btn mono" type="button" data-theme-pick="ragnarok" aria-pressed="false">
+          <span class="theme-swatch-dual" data-swatch-theme="ragnarok" aria-hidden="true"></span>
+          <span>RAGNAROK</span>
+        </button>
+        <button class="mobile-theme-btn mono" type="button" data-theme-pick="unicorn" aria-pressed="true">
+          <span class="theme-swatch-dual" data-swatch-theme="unicorn" aria-hidden="true"></span>
+          <span>UNICORN</span>
+        </button>
+        <button class="mobile-theme-btn mono" type="button" data-theme-pick="obsidian" aria-pressed="false">
+          <span class="theme-swatch-dual" data-swatch-theme="obsidian" aria-hidden="true"></span>
+          <span>OBSIDIAN</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <svg id="tui-hero-logo" class="tui-logo tui-logo-hero" viewBox="0 0 63 10" shape-rendering="crispEdges" role="img" aria-label="RAGNAROK TUI Pixel Wordmark">
+            <path class="logo-rag" d="M0 1h7v1h-7z M14 1h1v1h-1z M16 1h7v1h-7z M0 2h7v1h-7z M13 2h2v1h-2z M16 2h7v1h-7z M5 3h2v1h-2z M11 3h4v1h-4z M16 3h2v1h-2z M0 4h7v1h-7z M10 4h5v1h-5z M16 4h2v1h-2z M22 4h1v1h-1z M0 5h7v1h-7z M10 5h2v1h-2z M13 5h2v1h-2z M16 5h2v1h-2z M21 5h2v1h-2z M0 6h2v1h-2z M3 6h3v1h-3z M9 6h2v1h-2z M13 6h2v1h-2z M16 6h7v1h-7z M0 7h2v1h-2z M4 7h3v1h-3z M8 7h2v1h-2z M13 7h2v1h-2z M16 7h7v1h-7z M5 8h2v1h-2z M21 8h2v1h-2z M6 9h1v1h-1z M21 9h1v1h-1z" />
+            <path class="logo-narok" d="M24 0h1v1h-1z M24 1h2v1h-2z M29 1h2v1h-2z M38 1h1v1h-1z M40 1h7v1h-7z M48 1h7v1h-7z M56 1h2v1h-2z M60 1h3v1h-3z M24 2h3v1h-3z M29 2h2v1h-2z M37 2h2v1h-2z M40 2h7v1h-7z M48 2h7v1h-7z M56 2h2v1h-2z M60 2h2v1h-2z M24 3h4v1h-4z M29 3h2v1h-2z M35 3h4v1h-4z M45 3h2v1h-2z M48 3h2v1h-2z M53 3h2v1h-2z M56 3h2v1h-2z M59 3h2v1h-2z M24 4h2v1h-2z M27 4h4v1h-4z M34 4h5v1h-5z M40 4h7v1h-7z M48 4h2v1h-2z M53 4h2v1h-2z M56 4h5v1h-5z M24 5h2v1h-2z M27 5h4v1h-4z M34 5h2v1h-2z M37 5h2v1h-2z M40 5h7v1h-7z M48 5h2v1h-2z M53 5h2v1h-2z M56 5h2v1h-2z M59 5h2v1h-2z M24 6h2v1h-2z M28 6h3v1h-3z M33 6h2v1h-2z M37 6h2v1h-2z M40 6h2v1h-2z M43 6h3v1h-3z M48 6h7v1h-7z M56 6h2v1h-2z M59 6h3v1h-3z M24 7h2v1h-2z M29 7h2v1h-2z M32 7h2v1h-2z M37 7h2v1h-2z M40 7h2v1h-2z M44 7h3v1h-3z M48 7h7v1h-7z M56 7h2v1h-2z M60 7h3v1h-3z M30 8h1v1h-1z M45 8h2v1h-2z M61 8h2v1h-2z M46 9h1v1h-1z M62 9h1v1h-1z" />
+          </svg>
+          <h1 class="hero-title">
+            <span class="sr-only">RAGNAROK — </span>AUTONOMOUS CTF WORKBENCH.<br />
+            BUILT FOR OFFENSIVE SECURITY.
+          </h1>
+          <p class="hero-lead">
+            Launch <code>ragnarok</code> directly from your terminal on Kali Linux, Ubuntu, other Linux distros, or Windows. Inspect challenges, drive authenticated browser sessions with human handoff, run local security tools, verify flags, and write reproducible proof to your Desktop.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#platforms">Download Latest Release</a>
+            <a class="btn btn-secondary" href="#install">Install Guide</a>
+            <a class="btn btn-secondary" href="#runtime">View Screenshots</a>
+          </div>
+        </div>
+
+        <!-- LIVE DUAL VERSION TELEMETRY -->
+        <aside class="telemetry-panel" aria-label="Verified Version Status">
+          <div class="telemetry-head">
+            <span>LIVE VERSION MATRIX</span>
+            <span id="ver-sync-status" class="status-pill">VERIFIED RELEASE SYNC</span>
+          </div>
+          <div class="telemetry-logo-row">
+            <img src="./assets/brand/ragnarok-logo.png?v=2" alt="RAGNAROK official logo mark" width="52" height="52" />
+            <div>
+              <strong class="mono" style="font-size: 0.95rem;">INDEPENDENT RUNTIME</strong>
+              <p style="margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--ink-muted);">
+                Isolated configuration, local storage, encrypted credentials, and verified core updates.
+              </p>
+            </div>
+          </div>
+          <div class="version-cards">
+            <div class="version-card">
+              <span class="meta-label">RAGNAROK</span>
+              <div id="ver-ragnarok" class="version-value">v0.1.7</div>
+              <div id="ver-ragnarok-meta" class="version-sub">15 Dec 2026 · 15:31:34 IST</div>
+            </div>
+            <div class="version-card">
+              <span class="meta-label">CORE ENGINE</span>
+              <div id="ver-core" class="version-value core">v2.6.4</div>
+              <div id="ver-core-meta" class="version-sub">18 Dec 2026 · 15:57:42 IST</div>
+            </div>
+          </div>
+          <!-- LIVE CONTINUOUS INTERNET SPEED & CONNECTIVITY METER -->
+          <div id="net-meter-panel" class="net-meter" aria-label="Live Internet Connectivity and Speed Meter">
+            <div class="net-head">
+              <div class="net-title-wrap">
+                <span class="meta-label" style="margin: 0;">INTERNET LINK</span>
+                <span id="net-status-pill" class="net-pill net-pill-checking" aria-live="polite">
+                  <span class="net-dot" aria-hidden="true"></span>
+                  <span id="net-status-text">CHECKING</span>
+                </span>
+              </div>
+              <div class="net-actions">
+                <button id="net-test-btn" class="net-ctrl-btn" type="button" title="Run immediate throughput sample">TEST</button>
+                <button id="net-toggle-btn" class="net-ctrl-btn" type="button" aria-pressed="true" title="Pause or resume continuous monitoring">LIVE</button>
+              </div>
+            </div>
+            <div class="net-metrics-grid">
+              <div class="net-metric">
+                <span class="net-metric-label">SPEED</span>
+                <div class="net-metric-val">
+                  <span id="net-speed-value">--.-</span>
+                  <span class="net-unit">Mbps</span>
+                </div>
+              </div>
+              <div class="net-metric">
+                <span class="net-metric-label">PING</span>
+                <div class="net-metric-val">
+                  <span id="net-ping-value">--</span>
+                  <span class="net-unit">ms</span>
+                </div>
+              </div>
+              <div class="net-metric">
+                <span class="net-metric-label">PEAK</span>
+                <div class="net-metric-val">
+                  <span id="net-peak-value">--.-</span>
+                  <span class="net-unit">Mbps</span>
+                </div>
+              </div>
+            </div>
+            <div class="net-gauge-wrap" aria-hidden="true">
+              <div id="net-gauge-track" class="net-gauge-track">
+                <div id="net-gauge-fill" class="net-gauge-fill" style="width: 0%;"></div>
+              </div>
+              <div class="net-gauge-scale mono">
+                <span>0</span>
+                <span>10</span>
+                <span>50</span>
+                <span>100+ Mbps</span>
+              </div>
+            </div>
+            <div class="net-foot-row">
+              <div id="net-sparkline" class="net-sparkline" aria-label="Recent download speed samples"></div>
+              <div class="net-sub mono">
+                <span id="net-quality-label">PROBING</span>
+                <span aria-hidden="true">·</span>
+                <span id="net-link-meta">AUTO</span>
+              </div>
+            </div>
+          </div>
+          <div class="telemetry-foot mono">
+            <span>AUTHORIZED ACCESS ONLY</span>
+            <span>X64 KALI / LINUX &amp; WINDOWS</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INFO SECTION -->
+    <section id="info" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">00 / INFO</span>
+          <h2 class="section-title">What Is RAGNAROK?</h2>
+          <p class="section-desc">
+            RAGNAROK is an autonomous AI-powered Capture The Flag (CTF) CLI, interactive terminal UI (TUI), and local Web workspace engineered by RI5ING for authorized security testing, CTF competitions, and lab environments.
+          </p>
+        </header>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="meta-label">AUTONOMOUS ENGINE</span>
+            <h3 class="card-title">CLI · TUI · Web Workspace</h3>
+            <p>Launch directly from your terminal with isolated configs, credentials, and challenge state—separately tracking RAGNAROK and Core Engine versions.</p>
+          </article>
+
+          <article class="card">
+            <span class="meta-label">PRECISION WORKFLOWS</span>
+            <h3 class="card-title">Targeted Challenge Modes</h3>
+            <p>Jump straight into single targets with <code>/solve &lt;target&gt;</code>, map full event boards via <code>/ctf-init &lt;url&gt;</code>, and generate verified Desktop writeups.</p>
+          </article>
+
+          <article class="card">
+            <span class="meta-label">DISTRIBUTION</span>
+            <h3 class="card-title">Private Access Release</h3>
+            <p>Maintained privately for authorized collaborators—not open-source or public software. Supported natively on Kali Linux, Ubuntu / Linux, and Windows (x64).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / INSTALL -->
+    <section id="install" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">01 / INSTALL</span>
+          <h2 class="section-title">Setup &amp; Verified Requirements</h2>
+          <p class="section-desc">
+            Run the platform bootstrap installer below on Kali Linux, Ubuntu, other Linux distros, or Windows. It verifies your GitHub contributor access to the private RAGNAROK repository first—unauthorized accounts are rejected automatically.
+          </p>
+        </header>
+
+        <div class="install-stack">
+          <!-- Kali / Ubuntu / Linux Dropdown (First, closed until clicked) -->
+          <details class="install-accordion">
+            <summary>
+              <span>1. Kali Linux / Ubuntu / Other Linux (x64)</span>
+              <span class="install-summary-right">
+                <span class="badge badge-accent">GITHUB ACCESS REQUIRED</span>
+                <span class="install-accordion-icon" aria-hidden="true"></span>
+              </span>
+            </summary>
+            <div class="install-accordion-body">
+              <p>Authenticate on this machine (<code>gh auth login</code> or Git SSH/PAT), then run the installer. It verifies collaborator permission and pulls RAGNAROK directly from the private repository.</p>
+
+              <div class="code-box">
+                <div class="code-box-head">
+                  <span>KALI / LINUX BASH INSTALL</span>
+                  <button class="copy-btn" type="button" data-copy-btn="cmd-kali-install">COPY</button>
+                </div>
+                <pre id="cmd-kali-install">curl -fsSL https://ri5ing.github.io/ragnarok-site/install.sh | bash</pre>
+              </div>
+
+              <div class="code-box">
+                <div class="code-box-head">
+                  <span>PREREQUISITE &amp; QUICK START</span>
+                  <button class="copy-btn" type="button" data-copy-btn="cmd-kali-quick">COPY</button>
+                </div>
+                <pre id="cmd-kali-quick">gh auth login
+ragnarok --version
+ragnarok ctf-init https://ctf.example.com</pre>
+              </div>
+
+              <div class="code-box">
+                <div class="code-box-head">
+                  <span>UNINSTALL / REMOVE (KALI / LINUX)</span>
+                  <button class="copy-btn" type="button" data-copy-btn="cmd-kali-uninstall">COPY</button>
+                </div>
+                <pre id="cmd-kali-uninstall">ragnarok uninstall; rm -f ~/.local/bin/ragnarok &amp;&amp; rm -rf ~/Ragnarok ~/.config/ragnarok ~/.local/share/ragnarok ~/.cache/ragnarok</pre>
+              </div>
+
+              <ul class="list-tight">
+                <li><strong>Update:</strong> Run <code>ragnarok update --sync</code> or re-run the installer command.</li>
+                <li><strong>Uninstall:</strong> Removes launcher, repo workspace, and isolated RAGNAROK config; Desktop writeups remain intact.</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Windows Dropdown (Second, closed until clicked) -->
+          <details class="install-accordion">
+            <summary>
+              <span>2. Windows 10 / 11 (x64)</span>
+              <span class="install-summary-right">
+                <span class="badge badge-accent">GITHUB ACCESS REQUIRED</span>
+                <span class="install-accordion-icon" aria-hidden="true"></span>
+              </span>
+            </summary>
+            <div class="install-accordion-body">
+              <p>Sign in with an authorized GitHub account locally (<code>gh auth login</code> or Git Credential Manager), then run the PowerShell installer to pull and build from the private repository.</p>
+
+              <div class="code-box">
+                <div class="code-box-head">
+                  <span>POWERSHELL INSTALL</span>
+                  <button class="copy-btn" type="button" data-copy-btn="cmd-win-install">COPY</button>
+                </div>
+                <pre id="cmd-win-install">irm https://ri5ing.github.io/ragnarok-site/install.ps1 | iex</pre>
+              </div>
+
+              <div class="code-box">
+                <div class="code-box-head">
+                  <span>VERIFY &amp; QUICK START</span>
+                  <button class="copy-btn" type="button" data-copy-btn="cmd-win-quick">COPY</button>
+                </div>
+                <pre id="cmd-win-quick">gh auth login
+ragnarok --version
+ragnarok solve https://challenge.example.com</pre>
+              </div>
+
+              <div class="code-box">
+                <div class="code-box-head">
+                  <span>UNINSTALL / REMOVE (WINDOWS POWERSHELL)</span>
+                  <button class="copy-btn" type="button" data-copy-btn="cmd-win-uninstall">COPY</button>
+                </div>
+                <pre id="cmd-win-uninstall">ragnarok uninstall; Remove-Item -Recurse -Force "$env:USERPROFILE\.local\bin\ragnarok*","$env:USERPROFILE\Ragnarok","$env:USERPROFILE\.config\ragnarok","$env:USERPROFILE\.local\share\ragnarok","$env:USERPROFILE\.cache\ragnarok" -ErrorAction SilentlyContinue</pre>
+              </div>
+
+              <ul class="list-tight">
+                <li><strong>Required for full toolchain:</strong> Git &ge; 2.35, Python &ge; 3.10 + Pillow &ge; 10.0.0 (for terminal PNGs).</li>
+                <li><strong>Uninstall:</strong> Removes launchers, workspace, and isolated RAGNAROK config; Desktop writeups stay intact.</li>
+              </ul>
+            </div>
+          </details>
+        <!-- System Requirements Dropdown (Minimized by default with outlined Brutalist border) -->
+          <details class="install-accordion req-accordion">
+            <summary>
+              <span>3. System Requirements &amp; Verified Tooling</span>
+              <span class="install-summary-right">
+                <span class="badge">X64 · 4 GB RAM · SPECS</span>
+                <span class="install-accordion-icon" aria-hidden="true"></span>
+              </span>
+            </summary>
+            <div class="install-accordion-body">
+              <div class="table-wrap req-table-wrap" role="region" aria-label="Verified System Requirements">
+                <table class="spec-table spec-table-compact">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Supported OS</th>
+                      <td><strong>Kali Linux / Ubuntu / Other Linux (x64)</strong>, <strong>Windows 10 / 11 (x64)</strong></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">CPU Architecture</th>
+                      <td><code>x86_64</code> / <code>arm64</code> — direct Bun CLI source runtime</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Memory (RAM)</th>
+                      <td><strong>4 GB minimum</strong> CLI/TUI runtime · <strong>8 GB+ recommended</strong> for browser/Docker/Ollama</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Storage</th>
+                      <td><strong>~250 MB</strong> CLI workspace &amp; local SQLite session history; extra only for optional Docker tools</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Runtime Deps</th>
+                      <td>Single installer command automatically provisions <code>git &gt;= 2.35</code>, <code>bun &gt;= 1.2</code>, <code>node &gt;= 20</code>, and <code>python &gt;= 3.10</code> (<code>pillow &gt;= 10</code>)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Network</th>
+                      <td>Outbound HTTPS for AI providers &amp; CTF targets; offline local models via Ollama</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">External Tools</th>
+                      <td>Chrome / Brave / Chromium, Nmap, ffuf, Gobuster, SQLmap, Wireshark/TShark, ExifTool, Binwalk, GDB, Ghidra, radare2, Gitleaks, Trivy, Checkov</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Distribution</th>
+                      <td><strong>GitHub Authorized Access Only</strong> — Private installers &amp; archives require GitHub repo access.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / RUNTIME (Code-Rendered Live Previews Synced to Versions) -->
+    <section id="runtime" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">02 / RUNTIME</span>
+          <h2 class="section-title">Authentic TUI &amp; Web Runtime Showcase</h2>
+          <p class="section-desc">
+            Interactive code-rendered runtime views synced live to <strong class="mono" data-live-rag-ver>v0.1.7</strong> and <strong class="mono" data-live-core-ver>v2.6.4</strong>. Click any frame to inspect enlarged detail.
+          </p>
+        </header>
+
+        <div class="runtime-stage">
+          <div class="runtime-stage-top">
+            <div>
+              <strong id="stage-title" class="mono" style="font-size: 0.9rem;">RAGNAROK TUI — Default Interface</strong>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span id="stage-counter" class="badge">1 / 3</span>
+              <button id="gallery-prev" class="btn btn-secondary btn-sm" type="button" aria-label="Previous Preview">PREV</button>
+              <button id="gallery-next" class="btn btn-secondary btn-sm" type="button" aria-label="Next Preview">NEXT</button>
+              <button id="gallery-zoom" class="btn btn-primary btn-sm" type="button">EXPAND</button>
+            </div>
+          </div>
+
+          <div class="stage-view" id="stage-view">
+            <!-- Slide 0: TUI Home -->
+            <div class="code-mock-frame" data-mock-slide="0" role="button" tabindex="0" aria-label="Expand RAGNAROK TUI Home Preview">
+              <div class="mock-topbar mono">
+                <span>? Greeting</span>
+                <span class="mock-tab-active">+ New session</span>
+                <span class="mock-topbar-ver">RAGNAROK <strong data-live-rag-ver>v0.1.7</strong> · Core Engine <strong data-live-core-ver>v2.6.4</strong></span>
+              </div>
+              <div class="mock-home-center">
+                <svg class="tui-logo mock-tui-logo" viewBox="0 0 63 10" shape-rendering="crispEdges" role="img" aria-label="RAGNAROK">
+                  <path class="logo-rag" d="M0 1h7v1h-7z M14 1h1v1h-1z M16 1h7v1h-7z M0 2h7v1h-7z M13 2h2v1h-2z M16 2h7v1h-7z M5 3h2v1h-2z M11 3h4v1h-4z M16 3h2v1h-2z M0 4h7v1h-7z M10 4h5v1h-5z M16 4h2v1h-2z M22 4h1v1h-1z M0 5h7v1h-7z M10 5h2v1h-2z M13 5h2v1h-2z M16 5h2v1h-2z M21 5h2v1h-2z M0 6h2v1h-2z M3 6h3v1h-3z M9 6h2v1h-2z M13 6h2v1h-2z M16 6h7v1h-7z M0 7h2v1h-2z M4 7h3v1h-3z M8 7h2v1h-2z M13 7h2v1h-2z M16 7h7v1h-7z M5 8h2v1h-2z M21 8h2v1h-2z M6 9h1v1h-1z M21 9h1v1h-1z" />
+                  <path class="logo-narok" d="M24 0h1v1h-1z M24 1h2v1h-2z M29 1h2v1h-2z M38 1h1v1h-1z M40 1h7v1h-7z M48 1h7v1h-7z M56 1h2v1h-2z M60 1h3v1h-3z M24 2h3v1h-3z M29 2h2v1h-2z M37 2h2v1h-2z M40 2h7v1h-7z M48 2h7v1h-7z M56 2h2v1h-2z M60 2h2v1h-2z M24 3h4v1h-4z M29 3h2v1h-2z M35 3h4v1h-4z M45 3h2v1h-2z M48 3h2v1h-2z M53 3h2v1h-2z M56 3h2v1h-2z M59 3h2v1h-2z M24 4h2v1h-2z M27 4h4v1h-4z M34 4h5v1h-5z M40 4h7v1h-7z M48 4h2v1h-2z M53 4h2v1h-2z M56 4h5v1h-5z M24 5h2v1h-2z M27 5h4v1h-4z M34 5h2v1h-2z M37 5h2v1h-2z M40 5h7v1h-7z M48 5h2v1h-2z M53 5h2v1h-2z M56 5h2v1h-2z M59 5h2v1h-2z M24 6h2v1h-2z M28 6h3v1h-3z M33 6h2v1h-2z M37 6h2v1h-2z M40 6h2v1h-2z M43 6h3v1h-3z M48 6h7v1h-7z M56 6h2v1h-2z M59 6h3v1h-3z M24 7h2v1h-2z M29 7h2v1h-2z M32 7h2v1h-2z M37 7h2v1h-2z M40 7h2v1h-2z M44 7h3v1h-3z M48 7h7v1h-7z M56 7h2v1h-2z M60 7h3v1h-3z M30 8h1v1h-1z M45 8h2v1h-2z M61 8h2v1h-2z M46 9h1v1h-1z M62 9h1v1h-1z" />
+                </svg>
+                <div class="mock-subtitle mono">RAGNAROK Autonomous CTF Engine · Ready (/solve, /ctf-init, /ctf-mode)</div>
+                <div class="mock-prompt mono">
+                  <div class="mock-prompt-input"><span class="mock-cursor">|</span> Ask anything... "/solve &lt;target&gt; — Direct Challenge mode"</div>
+                  <div class="mock-prompt-meta"><span class="mock-accent-red">Ragnarok</span> · Multi-Provider Model Router · <span class="mock-accent-orange">high</span></div>
+                </div>
+                <div class="mock-hints mono"><span>~</span><span>shift+tab agents · ctrl+p commands</span></div>
+              </div>
+              <div class="mock-footer mono">
+                <span><span class="mock-dot-ok">●</span> 6 MCP connected · /mcps</span>
+                <span>RAGNAROK <strong data-live-rag-ver>v0.1.7</strong> · Core Engine <strong data-live-core-ver>v2.6.4</strong></span>
+              </div>
+            </div>
+
+            <!-- Slide 1: Active CTF Session -->
+            <div class="code-mock-frame" data-mock-slide="1" hidden role="button" tabindex="0" aria-label="Expand RAGNAROK Active CTF Session Preview">
+              <div class="mock-topbar mono">
+                <span>RAGNAROK | CTF Session</span>
+                <span class="mock-tab-active">Active Target</span>
+                <span class="mock-topbar-ver">RAGNAROK <strong data-live-rag-ver>v0.1.7</strong> · Core Engine <strong data-live-core-ver>v2.6.4</strong></span>
+              </div>
+              <div class="mock-session-grid mono">
+                <div class="mock-session-main">
+                  <div class="mock-msg mock-msg-user">/ctf-init https://ctf.example.org</div>
+                  <div class="mock-msg">
+                    <div><strong class="mock-accent-orange">[MODE: CTF_PLATFORM]</strong> Connected browser verified · mapped 24 unsolved challenges across Web, Pwn, Crypto, Forensics.</div>
+                  </div>
+                  <div class="mock-question-box">
+                    <div class="mock-q-head"># Interactive Selection</div>
+                    <div>1. <strong class="mock-accent-red">Solve by Category (Recommended)</strong> — Inspect &amp; solve one challenge at a time</div>
+                    <div>2. Specific Challenge — Target single challenge URL / archive</div>
+                    <div>3. Verify &amp; Submit — Auto-generate Desktop writeup proof</div>
+                  </div>
+                </div>
+                <aside class="mock-session-side">
+                  <div class="mock-side-title">MCP ECOSYSTEM</div>
+                  <div class="mock-side-row"><span>browse</span><span class="mock-dot-ok">Connected</span></div>
+                  <div class="mock-side-row"><span>chrome-devtools</span><span class="mock-dot-ok">Connected</span></div>
+                  <div class="mock-side-row"><span>fetch</span><span class="mock-dot-ok">Connected</span></div>
+                  <div class="mock-side-row"><span>filesystem</span><span class="mock-dot-ok">Connected</span></div>
+                  <div class="mock-side-row"><span>ragnarok-tools</span><span class="mock-dot-ok">Connected</span></div>
+                  <div class="mock-side-title" style="margin-top: 0.65rem;">TOOLS &amp; PLATFORMS</div>
+                  <div class="mock-side-row"><span>native-tools</span><span class="mock-dot-ok">Ready</span></div>
+                  <div class="mock-side-row"><span>mitre-attack</span><span class="mock-dot-ok">Ready</span></div>
+                  <div class="mock-side-row"><span>open-suite</span><span class="mock-muted">On-Demand</span></div>
+                  <div class="mock-side-row"><span>owasp-zap</span><span class="mock-muted">On-Demand</span></div>
+                </aside>
+              </div>
+              <div class="mock-footer mono">
+                <span>1-Challenge Lock Active · Desktop Writeups Synced</span>
+                <span>RAGNAROK <strong data-live-rag-ver>v0.1.7</strong> · Core Engine <strong data-live-core-ver>v2.6.4</strong></span>
+              </div>
+            </div>
+
+            <!-- Slide 2: Local Web UI -->
+            <div class="code-mock-frame" data-mock-slide="2" hidden role="button" tabindex="0" aria-label="Expand RAGNAROK Local Web UI Preview">
+              <div class="mock-topbar mono">
+                <span>RAGNAROK Web</span>
+                <span class="mock-url-bar">127.0.0.1:31390/new-session</span>
+                <span class="mock-topbar-ver">RAGNAROK <strong data-live-rag-ver>v0.1.7</strong></span>
+              </div>
+              <div class="mock-home-center">
+                <svg class="tui-logo mock-tui-logo" viewBox="0 0 63 10" shape-rendering="crispEdges" role="img" aria-label="RAGNAROK">
+                  <path class="logo-rag" d="M0 1h7v1h-7z M14 1h1v1h-1z M16 1h7v1h-7z M0 2h7v1h-7z M13 2h2v1h-2z M16 2h7v1h-7z M5 3h2v1h-2z M11 3h4v1h-4z M16 3h2v1h-2z M0 4h7v1h-7z M10 4h5v1h-5z M16 4h2v1h-2z M22 4h1v1h-1z M0 5h7v1h-7z M10 5h2v1h-2z M13 5h2v1h-2z M16 5h2v1h-2z M21 5h2v1h-2z M0 6h2v1h-2z M3 6h3v1h-3z M9 6h2v1h-2z M13 6h2v1h-2z M16 6h7v1h-7z M0 7h2v1h-2z M4 7h3v1h-3z M8 7h2v1h-2z M13 7h2v1h-2z M16 7h7v1h-7z M5 8h2v1h-2z M21 8h2v1h-2z M6 9h1v1h-1z M21 9h1v1h-1z" />
+                  <path class="logo-narok" d="M24 0h1v1h-1z M24 1h2v1h-2z M29 1h2v1h-2z M38 1h1v1h-1z M40 1h7v1h-7z M48 1h7v1h-7z M56 1h2v1h-2z M60 1h3v1h-3z M24 2h3v1h-3z M29 2h2v1h-2z M37 2h2v1h-2z M40 2h7v1h-7z M48 2h7v1h-7z M56 2h2v1h-2z M60 2h2v1h-2z M24 3h4v1h-4z M29 3h2v1h-2z M35 3h4v1h-4z M45 3h2v1h-2z M48 3h2v1h-2z M53 3h2v1h-2z M56 3h2v1h-2z M59 3h2v1h-2z M24 4h2v1h-2z M27 4h4v1h-4z M34 4h5v1h-5z M40 4h7v1h-7z M48 4h2v1h-2z M53 4h2v1h-2z M56 4h5v1h-5z M24 5h2v1h-2z M27 5h4v1h-4z M34 5h2v1h-2z M37 5h2v1h-2z M40 5h7v1h-7z M48 5h2v1h-2z M53 5h2v1h-2z M56 5h2v1h-2z M59 5h2v1h-2z M24 6h2v1h-2z M28 6h3v1h-3z M33 6h2v1h-2z M37 6h2v1h-2z M40 6h2v1h-2z M43 6h3v1h-3z M48 6h7v1h-7z M56 6h2v1h-2z M59 6h3v1h-3z M24 7h2v1h-2z M29 7h2v1h-2z M32 7h2v1h-2z M37 7h2v1h-2z M40 7h2v1h-2z M44 7h3v1h-3z M48 7h7v1h-7z M56 7h2v1h-2z M60 7h3v1h-3z M30 8h1v1h-1z M45 8h2v1h-2z M61 8h2v1h-2z M46 9h1v1h-1z M62 9h1v1h-1z" />
+                </svg>
+                <div class="mock-prompt mono">
+                  <div class="mock-prompt-input">Ask anything, / for commands, @ for context...</div>
+                  <div class="mock-prompt-meta"><span>Ragnarok v</span><span class="mock-muted">Local Loopback · Isolated Session</span></div>
+                </div>
+              </div>
+              <div class="mock-footer mono">
+                <span>Theme: Unicorn / Ragnarok / Obsidian</span>
+                <span>RAGNAROK <strong data-live-rag-ver>v0.1.7</strong> · Core Engine <strong data-live-core-ver>v2.6.4</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-caption-bar">
+            <p id="stage-caption" style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+              Main terminal interface showing Direct Challenge (/solve), CTF Platform (/ctf-init), and synchronized RAGNAROK / Core Engine version indicators.
+            </p>
+          </div>
+        </div>
+
+        <div class="thumb-strip" role="tablist" aria-label="Runtime Preview Tabs">
+          <button class="thumb-btn" type="button" data-slide-idx="0" aria-selected="true">
+            <span class="thumb-tag mono">PREVIEW 01</span>
+            <span>01. TUI HOME (<span data-live-rag-ver>v0.1.7</span>)</span>
+          </button>
+          <button class="thumb-btn" type="button" data-slide-idx="1" aria-selected="false">
+            <span class="thumb-tag mono">PREVIEW 02</span>
+            <span>02. LIVE CTF SESSION (<span data-live-core-ver>v2.6.4</span>)</span>
+          </button>
+          <button class="thumb-btn" type="button" data-slide-idx="2" aria-selected="false">
+            <span class="thumb-tag mono">PREVIEW 03</span>
+            <span>03. WEB UI (127.0.0.1)</span>
+          </button>
+        </div>
+
+        <dialog id="runtime-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-caption">
+          <div class="runtime-stage-top">
+            <span id="lightbox-caption" class="mono" style="font-size: 0.82rem;"></span>
+            <div style="display: flex; gap: 0.45rem;">
+              <button id="lb-prev" class="btn btn-secondary btn-sm" type="button">PREV</button>
+              <button id="lb-next" class="btn btn-secondary btn-sm" type="button">NEXT</button>
+              <button id="lb-close" class="btn btn-primary btn-sm" type="button">CLOSE [ESC]</button>
+            </div>
+          </div>
+          <div id="lightbox-body" class="lightbox-body"></div>
+        </dialog>
+      </div>
+    </section>
+
+    <!-- 03 / PLATFORMS -->
+    <section id="platforms" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">03 / PLATFORMS</span>
+          <h2 class="section-title">Unified Platform Installer</h2>
+          <p class="section-desc">
+            Detects your OS automatically and provides the platform bootstrap installer and uninstall commands for authorized systems.
+          </p>
+        </header>
+
+        <div class="platform-selector" role="group" aria-label="Select Platform">
+          <button class="platform-tab" type="button" data-platform-pick="kali" aria-pressed="true">Kali Linux / Ubuntu / Linux (x64)</button>
+          <button class="platform-tab" type="button" data-platform-pick="windows" aria-pressed="false">Windows (x64)</button>
+          <button class="platform-tab" type="button" data-platform-pick="unsupported" aria-pressed="false">Other OS Info</button>
+        </div>
+
+        <div class="download-hero-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <div>
+              <span id="detected-os-badge" class="badge badge-accent">DETECTING CLIENT OS...</span>
+              <h3 id="dl-platform-name" class="card-title" style="margin-top: 0.65rem; font-size: 1.4rem;">Kali Linux / Ubuntu / Other Linux (x64)</h3>
+            </div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+              <a id="dl-primary-btn" class="btn btn-primary" href="./install.sh" download="install.sh">
+                Download Installer (install.sh)
+              </a>
+              <span id="dl-auth-badge" class="badge">PRIVATE REPO AUTH ENFORCED</span>
+            </div>
+          </div>
+
+          <div class="download-meta-grid">
+            <div>
+              <span class="meta-label">RAGNAROK VERSION</span>
+              <strong id="dl-version" class="mono">v0.1.7</strong>
+            </div>
+            <div>
+              <span class="meta-label">ARCHITECTURE</span>
+              <strong id="dl-arch" class="mono">x64</strong>
+            </div>
+            <div>
+              <span class="meta-label">PACKAGE DELIVERY</span>
+              <strong id="dl-package" class="mono">Private Repo (Authorized Only)</strong>
+            </div>
+            <div>
+              <span class="meta-label">RELEASE DATE</span>
+              <strong id="dl-date" class="mono">2026-12-15</strong>
+            </div>
+            <div>
+              <span class="meta-label">RUNTIME MODE</span>
+              <strong id="dl-size" class="mono">Bun CLI Source</strong>
+            </div>
+          </div>
+
+          <p id="dl-fallback-note" hidden style="color: var(--accent-red); font-weight: 700; margin: 0 0 1rem;">
+            Notice: Verified builds target Kali Linux / Ubuntu / Linux (x64) and Windows 10/11 (x64). Pick Linux or Windows above (requires authorized GitHub collaborator access).
+          </p>
+
+          <div class="code-box" style="margin-bottom: 0.9rem;">
+            <div class="code-box-head">
+              <span>ONE-COMMAND INSTALL (REQUIRES GITHUB ACCESS)</span>
+              <button class="copy-btn" type="button" data-copy-btn="dl-quick-cmd">COPY</button>
+            </div>
+            <pre id="dl-quick-cmd">curl -fsSL https://ri5ing.github.io/ragnarok-site/install.sh | bash</pre>
+          </div>
+
+          <div id="dl-uninstall-box" class="code-box" style="margin-bottom: 0.9rem;">
+            <div class="code-box-head">
+              <span id="dl-uninstall-label">UNINSTALL / REMOVE (KALI / LINUX)</span>
+              <button class="copy-btn" type="button" data-copy-btn="dl-uninstall-cmd">COPY</button>
+            </div>
+            <pre id="dl-uninstall-cmd">ragnarok uninstall; rm -f ~/.local/bin/ragnarok &amp;&amp; rm -rf ~/Ragnarok ~/.config/ragnarok ~/.local/share/ragnarok ~/.cache/ragnarok</pre>
+          </div>
+
+          <p id="dl-auth-notice" style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+            <strong>Access Control:</strong> No public binaries exist on this site. Installers require authorized GitHub access (<code>gh auth login</code> / SSH / PAT) and reject unauthorized accounts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / AGENT -->
+    <section id="agent" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">04 / AGENT</span>
+          <h2 class="section-title">What RAGNAROK Delivers</h2>
+          <p class="section-desc">
+            Designed around a high-speed TUI and Web workflow so security researchers stay in control while RAGNAROK automates repetitive analysis.
+          </p>
+        </header>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="meta-label">DIRECT CHALLENGE</span>
+            <h3 class="card-title"><code>/solve &lt;target&gt;</code></h3>
+            <p>Immediately analyze a single target URL, host/port, binary, packet capture, or archive without wasting time scanning unrelated boards.</p>
+          </article>
+
+          <article class="card">
+            <span class="meta-label">CTF PLATFORM MODE</span>
+            <h3 class="card-title"><code>/ctf-init &lt;url&gt;</code></h3>
+            <p>Inspect event boards via your connected browser, map solved vs. unsolved challenges by category and points, and solve exactly what you select.</p>
+          </article>
+
+          <article class="card">
+            <span class="meta-label">HUMAN-IN-THE-LOOP</span>
+            <h3 class="card-title">Browser &amp; Login Handoff</h3>
+            <p>Keeps your active Chrome/Brave session intact and pauses cleanly whenever authentication, 2FA, or CAPTCHAs require your manual interaction.</p>
+          </article>
+
+          <article class="card">
+            <span class="meta-label">MULTI-CATEGORY COVERAGE</span>
+            <h3 class="card-title">12+ Security Domains</h3>
+            <p>Covers Web Exploitation, Pwn / Binary, Reverse Engineering, Crypto, Digital &amp; Network Forensics, Steganography, OSINT, Mobile, Cloud, Blockchain, Hardware, and AI/ML.</p>
+          </article>
+
+          <article class="card">
+            <span class="meta-label">ON-DEMAND TOOLING</span>
+            <h3 class="card-title">Native &amp; Container Tools</h3>
+            <p>Connects local security tools, scanning utilities, and optional containerized platforms cleanly on demand instead of consuming idle RAM in the background.</p>
+          </article>
+
+          <article class="card">
+            <span class="meta-label">DESKTOP PROOF &amp; WRITEUPS</span>
+            <h3 class="card-title">Reproducible Evidence</h3>
+            <p>Verifies recovered flags and outputs organized <code>flag.txt</code>, <code>solve.py</code>, <code>writeup.md</code>, and genuine terminal/browser screenshots directly to your Desktop.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / THEMES -->
+    <section id="themes" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">05 / THEMES</span>
+          <h2 class="section-title">Unified Three-Theme System</h2>
+          <p class="section-desc">
+            RAGNAROK TUI, Web Workspace, and this website share three distinct themes: <code>ragnarok</code> (aggressive crimson &amp; fiery orange), <code>unicorn</code> (crisp brutalist white default), and <code>obsidian</code> (deep purple-black &amp; royal violet). Switch themes anytime from the navbar or preview cards below.
+          </p>
+        </header>
+
+        <div style="margin-bottom: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+          <button id="theme-os-match" class="btn btn-secondary btn-sm" type="button">Match OS Preference (Optional)</button>
+          <span class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">Persisted in localStorage · Synchronized IDs across Website, TUI, and Web UI.</span>
+        </div>
+
+        <div class="grid-3">
+          <!-- 1. RAGNAROK -->
+          <article class="card theme-preview-card" data-theme-card="ragnarok" data-theme-active="false">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <h3 class="card-title">1. RAGNAROK</h3>
+              <span class="badge" data-theme-status-badge="ragnarok">CYBER CRIMSON</span>
+            </div>
+            <p>Aggressive cybersecurity void palette: deep black base, dark charcoal-red surfaces, crimson borders, and fiery orange highlights.</p>
+            <div class="swatch-row" aria-label="RAGNAROK color palette">
+              <span class="swatch" style="background: #030304;" title="#030304"></span>
+              <span class="swatch" style="background: #0d090a;" title="#0d090a"></span>
+              <span class="swatch" style="background: #45121b;" title="#45121b"></span>
+              <span class="swatch" style="background: #ef233c;" title="#ef233c"></span>
+              <span class="swatch" style="background: #ff5500;" title="#ff5500"></span>
+            </div>
+            <div class="mini-ui" data-mini-theme="ragnarok" aria-label="RAGNAROK miniature UI preview">
+              <div class="mini-ui-nav">
+                <span class="mini-ui-brand">RAGNAROK</span>
+                <span class="mini-ui-nav-links"><span>/solve</span><span>/mcp</span></span>
+              </div>
+              <div class="mini-ui-card">
+                <div class="mini-ui-card-head">
+                  <span>WEB-CHALL-01</span>
+                  <span class="mini-ui-accent">EXPLOITING</span>
+                </div>
+                <div class="mini-ui-progress"><span></span></div>
+              </div>
+              <div class="mini-ui-actions">
+                <span class="mini-btn-primary">EXECUTE</span>
+                <span class="mini-btn-secondary">LOGS</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" data-theme-pick="ragnarok" aria-pressed="false">Activate RAGNAROK</button>
+          </article>
+
+          <!-- 2. UNICORN -->
+          <article class="card theme-preview-card" data-theme-card="unicorn" data-theme-active="true">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <h3 class="card-title">2. UNICORN</h3>
+              <span class="badge badge-accent" data-theme-status-badge="unicorn">CURRENTLY ACTIVE</span>
+            </div>
+            <p>Crisp pure-white canvas with jet-black ink, sharp structural borders, and high-contrast crimson accents preserved identically.</p>
+            <div class="swatch-row" aria-label="Unicorn color palette">
+              <span class="swatch" style="background: #ffffff;" title="#ffffff"></span>
+              <span class="swatch" style="background: #f7f7f9;" title="#f7f7f9"></span>
+              <span class="swatch" style="background: #09090b;" title="#09090b"></span>
+              <span class="swatch" style="background: #d90429;" title="#d90429"></span>
+              <span class="swatch" style="background: #e85d04;" title="#e85d04"></span>
+            </div>
+            <div class="mini-ui" data-mini-theme="unicorn" aria-label="Unicorn miniature UI preview">
+              <div class="mini-ui-nav">
+                <span class="mini-ui-brand">RAGNAROK</span>
+                <span class="mini-ui-nav-links"><span>/solve</span><span>/mcp</span></span>
+              </div>
+              <div class="mini-ui-card">
+                <div class="mini-ui-card-head">
+                  <span>FORENSICS-02</span>
+                  <span class="mini-ui-accent">VERIFIED</span>
+                </div>
+                <div class="mini-ui-progress"><span></span></div>
+              </div>
+              <div class="mini-ui-actions">
+                <span class="mini-btn-primary">SOLVE</span>
+                <span class="mini-btn-secondary">WRITEUP</span>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" data-theme-pick="unicorn" aria-pressed="true">Currently Active</button>
+          </article>
+
+          <!-- 3. OBSIDIAN -->
+          <article class="card theme-preview-card" data-theme-card="obsidian" data-theme-active="false">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <h3 class="card-title">3. OBSIDIAN</h3>
+              <span class="badge" data-theme-status-badge="obsidian">VIOLET VOID</span>
+            </div>
+            <p>Sophisticated dark purple-black foundation with royal violet accents, rich purple borders, and luminous lavender highlights.</p>
+            <div class="swatch-row" aria-label="Obsidian violet palette">
+              <span class="swatch" style="background: #020106;" title="#020106"></span>
+              <span class="swatch" style="background: #0b0714;" title="#0b0714"></span>
+              <span class="swatch" style="background: #3b2266;" title="#3b2266"></span>
+              <span class="swatch" style="background: #8b5cf6;" title="#8b5cf6"></span>
+              <span class="swatch" style="background: #d8b4fe;" title="#d8b4fe"></span>
+            </div>
+            <div class="mini-ui" data-mini-theme="obsidian" aria-label="Obsidian miniature UI preview">
+              <div class="mini-ui-nav">
+                <span class="mini-ui-brand">RAGNAROK</span>
+                <span class="mini-ui-nav-links"><span>/solve</span><span>/mcp</span></span>
+              </div>
+              <div class="mini-ui-card">
+                <div class="mini-ui-card-head">
+                  <span>CRYPTO-04</span>
+                  <span class="mini-ui-accent">LOCKED IN</span>
+                </div>
+                <div class="mini-ui-progress"><span></span></div>
+              </div>
+              <div class="mini-ui-actions">
+                <span class="mini-btn-primary">LAUNCH</span>
+                <span class="mini-btn-secondary">PROBES</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" data-theme-pick="obsidian" aria-pressed="false">Activate OBSIDIAN</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">06 / FAQ</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-desc">
+            Clear answers covering licensing, system support, RAGNAROK Core Engine updates, tool compatibility, and downloads.
+          </p>
+        </header>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>1. What is RAGNAROK?</summary>
+            <div class="faq-answer">RAGNAROK is an autonomous AI-powered Capture The Flag (CTF) CLI, TUI, and Web application built on an independent RAGNAROK Core Engine to help security practitioners analyze challenges, run tools, verify flags, and document writeups.</div>
+          </details>
+          <details class="faq-item">
+            <summary>2. Who can access RAGNAROK?</summary>
+            <div class="faq-answer">RAGNAROK is private, invitation-only software built and maintained by RI5ING—it is not open-source or publicly licensed for general use. Access is restricted strictly to authorized GitHub accounts.</div>
+          </details>
+          <details class="faq-item">
+            <summary>3. Which operating systems are supported?</summary>
+            <div class="faq-answer">Kali Linux, Ubuntu, Debian, and other x64 Linux distributions alongside Windows 10/11 (x64) are supported with prebuilt release archives.</div>
+          </details>
+          <details class="faq-item">
+            <summary>4. What are the system requirements?</summary>
+            <div class="faq-answer">64-bit x64 CPU, 4 GB RAM minimum (8 GB+ recommended for browser tooling or local models), ~135 MB for the release archive (~300 MB extracted), plus optional Git, Python 3.10+ with Pillow, Node.js LTS, and security CLI utilities.</div>
+          </details>
+          <details class="faq-item">
+            <summary>5. How do I install RAGNAROK?</summary>
+            <div class="faq-answer">First ensure your GitHub account has been added as a collaborator to the private RAGNAROK repository and run <code>gh auth login</code>. Then run the Kali / Ubuntu / Linux installer (<code>curl -fsSL https://ri5ing.github.io/ragnarok-site/install.sh | bash</code>) or the Windows installer (<code>irm https://ri5ing.github.io/ragnarok-site/install.ps1 | iex</code>). Unauthorized accounts are automatically denied.</div>
+          </details>
+          <details class="faq-item">
+            <summary>6. Does RAGNAROK support Kali Linux?</summary>
+            <div class="faq-answer">Yes. Kali Linux (x64) is a primary target environment, integrating natively with common Kali packages such as Nmap, ffuf, Gobuster, SQLmap, TShark, Binwalk, ExifTool, GDB, and radare2.</div>
+          </details>
+          <details class="faq-item">
+            <summary>7. How do I update RAGNAROK?</summary>
+            <div class="faq-answer">Authorized users can run <code>ragnarok update</code> or download the latest verified package through the GitHub-authenticated Download Portal.</div>
+          </details>
+          <details class="faq-item">
+            <summary>8. How does RAGNAROK Core Engine updating work?</summary>
+            <div class="faq-answer">RAGNAROK tracks its application version separately from the underlying RAGNAROK Core Engine. Stable core engine releases are verified for compatibility before updated Core Engine version numbers are published here.</div>
+          </details>
+          <details class="faq-item">
+            <summary>9. Which CTF categories are supported?</summary>
+            <div class="faq-answer">Web Exploitation, Pwn / Binary Exploitation, Reverse Engineering, Cryptography, Digital &amp; Network Forensics, Steganography, OSINT, Mobile Security, Cloud, Hardware/IoT, Blockchain, and AI/ML.</div>
+          </details>
+          <details class="faq-item">
+            <summary>10. Does RAGNAROK support external tools?</summary>
+            <div class="faq-answer">Yes. RAGNAROK connects with browser tooling, Nmap, ffuf, SQLmap, Ghidra, radare2, Volatility 3, Gitleaks, Trivy, Checkov, and optional security platforms started only when needed.</div>
+          </details>
+          <details class="faq-item">
+            <summary>11. How do I report bugs?</summary>
+            <div class="faq-answer">Website or release-packaging issues can be opened in the public <a href="https://github.com/ri5ing/ragnarok-site/issues" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">ragnarok-site Issues tracker</a> or by contacting RI5ING directly via GitHub.</div>
+          </details>
+          <details class="faq-item">
+            <summary>12. Where can I find documentation?</summary>
+            <div class="faq-answer">Installation steps, system requirements, theme documentation, and release verification instructions are maintained directly on this site and in the public <a href="https://github.com/ri5ing/ragnarok-site#readme" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">ragnarok-site README</a>.</div>
+          </details>
+          <details class="faq-item">
+            <summary>13. How do I download the latest version?</summary>
+            <div class="faq-answer">Jump to the <a href="#platforms" style="text-decoration: underline;">03 / PLATFORMS</a> section above to download the installer or run the setup command for Kali Linux, Ubuntu / Linux, or Windows.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPER / RI5ING -->
+    <section id="developer" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">DEVELOPER / RI5ING</span>
+          <h2 class="section-title">Built by RI5ING</h2>
+        </header>
+
+        <div class="developer-box">
+          <div>
+            <span class="badge badge-accent">SECURITY &amp; SYSTEMS DEVELOPER</span>
+            <h3 style="margin: 0.75rem 0 0.5rem; font-size: 1.75rem; font-weight: 800;">RI5ING</h3>
+            <p style="margin: 0 0 1.25rem; color: var(--ink-muted);">
+              Independent security tooling, CTF automation systems, and developer infrastructure crafted for authorized offensive security research and engineering workflows.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://ri5ing.is-a.dev/" target="_blank" rel="noopener noreferrer">Portfolio — ri5ing.is-a.dev</a>
+              <a class="btn btn-secondary" href="https://github.com/ri5ing" target="_blank" rel="noopener noreferrer">GitHub — @ri5ing</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="mono" style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+        <img src="./assets/brand/ragnarok-logo.png?v=2" alt="RAGNAROK emblem" width="24" height="24" />
+        <svg class="tui-logo tui-logo-footer" viewBox="0 0 63 10" shape-rendering="crispEdges" role="img" aria-label="RAGNAROK">
+          <path class="logo-rag" d="M0 1h7v1h-7z M14 1h1v1h-1z M16 1h7v1h-7z M0 2h7v1h-7z M13 2h2v1h-2z M16 2h7v1h-7z M5 3h2v1h-2z M11 3h4v1h-4z M16 3h2v1h-2z M0 4h7v1h-7z M10 4h5v1h-5z M16 4h2v1h-2z M22 4h1v1h-1z M0 5h7v1h-7z M10 5h2v1h-2z M13 5h2v1h-2z M16 5h2v1h-2z M21 5h2v1h-2z M0 6h2v1h-2z M3 6h3v1h-3z M9 6h2v1h-2z M13 6h2v1h-2z M16 6h7v1h-7z M0 7h2v1h-2z M4 7h3v1h-3z M8 7h2v1h-2z M13 7h2v1h-2z M16 7h7v1h-7z M5 8h2v1h-2z M21 8h2v1h-2z M6 9h1v1h-1z M21 9h1v1h-1z" />
+          <path class="logo-narok" d="M24 0h1v1h-1z M24 1h2v1h-2z M29 1h2v1h-2z M38 1h1v1h-1z M40 1h7v1h-7z M48 1h7v1h-7z M56 1h2v1h-2z M60 1h3v1h-3z M24 2h3v1h-3z M29 2h2v1h-2z M37 2h2v1h-2z M40 2h7v1h-7z M48 2h7v1h-7z M56 2h2v1h-2z M60 2h2v1h-2z M24 3h4v1h-4z M29 3h2v1h-2z M35 3h4v1h-4z M45 3h2v1h-2z M48 3h2v1h-2z M53 3h2v1h-2z M56 3h2v1h-2z M59 3h2v1h-2z M24 4h2v1h-2z M27 4h4v1h-4z M34 4h5v1h-5z M40 4h7v1h-7z M48 4h2v1h-2z M53 4h2v1h-2z M56 4h5v1h-5z M24 5h2v1h-2z M27 5h4v1h-4z M34 5h2v1h-2z M37 5h2v1h-2z M40 5h7v1h-7z M48 5h2v1h-2z M53 5h2v1h-2z M56 5h2v1h-2z M59 5h2v1h-2z M24 6h2v1h-2z M28 6h3v1h-3z M33 6h2v1h-2z M37 6h2v1h-2z M40 6h2v1h-2z M43 6h3v1h-3z M48 6h7v1h-7z M56 6h2v1h-2z M59 6h3v1h-3z M24 7h2v1h-2z M29 7h2v1h-2z M32 7h2v1h-2z M37 7h2v1h-2z M40 7h2v1h-2z M44 7h3v1h-3z M48 7h7v1h-7z M56 7h2v1h-2z M60 7h3v1h-3z M30 8h1v1h-1z M45 8h2v1h-2z M61 8h2v1h-2z M46 9h1v1h-1z M62 9h1v1h-1z" />
+        </svg>
+        <span>· Private Tool · Developed by <a href="https://ri5ing.is-a.dev/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">RI5ING</a></span>
+      </div>
+      <div class="mono" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="./sitemap.xml">sitemap.xml</a>
+        <a href="./robots.txt">robots.txt</a>
+        <a href="https://github.com/ri5ing" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js?v=17" defer></script>
+</body>
+</html>

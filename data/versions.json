@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "status": "verified",
+  "distribution": "github-authorized-only",
+  "updatedAt": "2026-12-19T06:05:15.544Z",
+  "ragnarok": {
+    "version": "0.1.7",
+    "tag": "v0.1.7",
+    "releaseDate": "2026-12-15",
+    "releaseTimestamp": "2026-12-15T10:01:34.665Z",
+    "status": "published"
+  },
+  "coreEngine": {
+    "name": "RAGNAROK Core Engine",
+    "version": "2.6.4",
+    "integratedDate": "2026-12-18",
+    "integratedTimestamp": "2026-12-18T10:27:42.000Z",
+    "status": "verified"
+  },
+  "downloads": {
+    "kali": {
+      "platform": "Kali Linux / Ubuntu / Other Linux (x64)",
+      "arch": "x64",
+      "packageType": "CLI Installer (install.sh)",
+      "fileName": "install.sh",
+      "sizeLabel": "Bun CLI Source",
+      "access": "github-collaborator-required"
+    },
+    "windows": {
+      "platform": "Windows 10 / 11 (x64)",
+      "arch": "x64",
+      "packageType": "CLI Installer (install.ps1)",
+      "fileName": "install.ps1",
+      "sizeLabel": "Bun CLI Source",
+      "access": "github-collaborator-required"
+    }
+  }
+}

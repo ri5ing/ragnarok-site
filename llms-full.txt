@@ -1,0 +1,53 @@
+# RAGNAROK — Complete Technical Overview for AI Search & Reference
+
+> AUTONOMOUS CTF WORKBENCH. BUILT FOR OFFENSIVE SECURITY.
+
+Canonical URL: https://ri5ing.github.io/ragnarok-site/
+Compact Summary: https://ri5ing.github.io/ragnarok-site/llms.txt
+Verified Metadata JSON: https://ri5ing.github.io/ragnarok-site/data/versions.json
+Developer: RI5ING — Portfolio: https://ri5ing.is-a.dev/ | GitHub: https://github.com/ri5ing
+
+## Verified Release Matrix
+
+- **RAGNAROK Version**: v0.1.7 (Updated 15 Dec 2026 · 15:31:34 IST)
+- **RAGNAROK Core Engine**: v2.6.4 (Updated 18 Dec 2026 · 15:57:42 IST)
+
+## Identity & Access Policy
+
+RAGNAROK is private, invitation-only offensive security and Capture The Flag software developed and maintained by RI5ING. It is not open-source or publicly licensed for general distribution; access requires explicit GitHub authorization.
+
+## Supported Platforms & Installation
+
+1. **Kali Linux / Ubuntu / Other Linux (x64)**
+   - Install: `curl -fsSL https://ri5ing.github.io/ragnarok-site/install.sh | bash`
+   - Quick Start: `gh auth login && ragnarok --version && ragnarok ctf-init https://ctf.example.com`
+   - Uninstall: `ragnarok uninstall; rm -f ~/.local/bin/ragnarok && rm -rf ~/Ragnarok ~/.config/ragnarok ~/.local/share/ragnarok ~/.cache/ragnarok`
+
+2. **Windows 10 / 11 (x64)**
+   - Install (PowerShell): `irm https://ri5ing.github.io/ragnarok-site/install.ps1 | iex`
+   - Quick Start: `gh auth login; ragnarok --version; ragnarok solve https://challenge.example.com`
+   - Uninstall: `ragnarok uninstall; Remove-Item -Recurse -Force "$env:USERPROFILE\.local\bin\ragnarok*","$env:USERPROFILE\Ragnarok","$env:USERPROFILE\.config\ragnarok","$env:USERPROFILE\.local\share\ragnarok","$env:USERPROFILE\.cache\ragnarok" -ErrorAction SilentlyContinue`
+
+3. **System Requirements**
+   - CPU: `x86_64` (64-bit x64)
+   - RAM: 4 GB minimum (8 GB+ recommended for browser tooling, Docker, or local Ollama models)
+   - Storage: ~250 MB CLI workspace & local session storage
+   - Runtime tooling (auto-configured by installer): Git >= 2.35, Bun >= 1.2, Node.js >= 20, Python >= 3.10 + Pillow >= 10
+
+## Entry Modes & User Capabilities
+
+- **Direct Challenge (`/solve <target>`)**: Analyzes a single target URL, host/port, binary, PCAP, or archive without board scanning.
+- **CTF Platform (`/ctf-init <url>`)**: Connects to the user's browser session, inspects solved/unsolved challenges across categories and points, and awaits user selection.
+- **Auto-Detect (`/ctf-mode`)**: Distinguishes individual challenge targets from full CTF event dashboards interactively.
+- **Human-in-the-Loop Browser Handoff**: Preserves authenticated browser sessions and pauses whenever login, 2FA, or CAPTCHA requires user input.
+- **Supported Categories**: Web Exploitation, Pwn / Binary Exploitation, Reverse Engineering, Cryptography, Digital & Network Forensics, Steganography, OSINT, Mobile Security, Cloud, Hardware/IoT, Blockchain, and AI/ML.
+- **Reproducible Proof**: Verifies flags and writes `flag.txt`, `solve.py`, `writeup.md`, and terminal/browser screenshots directly to the Desktop.
+
+## Frequently Asked Questions
+
+- **How does RAGNAROK Core Engine updating work?**
+  RAGNAROK tracks its workbench version independently from the underlying RAGNAROK Core Engine, verifying stability before publishing updated version numbers and 24-hour IST timestamps.
+- **Does RAGNAROK support external tools?**
+  Yes — integrates local and Kali security tools (Nmap, ffuf, Gobuster, SQLmap, Ghidra, radare2, Volatility 3, Gitleaks, Trivy, Checkov) and starts heavy platforms strictly on demand.
+- **What themes are included?**
+  Unicorn (Default White), RAGNAROK (Black/Red/Orange), and Obsidian (Pure Black `#000000`).
