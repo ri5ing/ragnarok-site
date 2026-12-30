@@ -1,0 +1,174 @@
+name: Sync Verified Version Metadata
+
+on:
+  repository_dispatch:
+    types: [ragnarok-release, core-engine-sync]
+  schedule:
+    # Automatically detect new upstream Core Engine releases every 30 minutes
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      update_mode:
+        description: "Which version to update independently"
+        type: choice
+        required: true
+        default: core-engine-sync
+        options:
+          - ragnarok-release
+          - core-engine-sync
+      version:
+        description: "Verified semver (or 'auto' to sync latest upstream Core Engine)"
+        type: string
+        required: false
+        default: "auto"
+      release_date:
+        description: "Release or integration date (YYYY-MM-DD)"
+        type: string
+        required: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+  deployments: write
+
+jobs:
+  update-metadata:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout ragnarok-site
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Apply verified version update
+        run: |
+          if [[ "${{ github.event_name }}" == "repository_dispatch" ]]; then
+            MODE="${{ github.event.action }}"
+            VER="${{ github.event.client_payload.version }}"
+            DATE="${{ github.event.client_payload.date }}"
+            ARGS=(--mode "$MODE" --version "$VER")
+            [[ -n "$DATE" ]] && ARGS+=(--date "$DATE")
+            [[ -n "${{ github.event.client_payload.timestamp }}" ]] && ARGS+=(--timestamp "${{ github.event.client_payload.timestamp }}")
+            [[ -n "${{ github.event.client_payload.win_size }}" ]] && ARGS+=(--win-size "${{ github.event.client_payload.win_size }}")
+            [[ -n "${{ github.event.client_payload.linux_size }}" ]] && ARGS+=(--linux-size "${{ github.event.client_payload.linux_size }}")
+            [[ -n "${{ github.event.client_payload.core_version }}" ]] && ARGS+=(--core-version "${{ github.event.client_payload.core_version }}")
+            [[ -n "${{ github.event.client_payload.core_date }}" ]] && ARGS+=(--core-date "${{ github.event.client_payload.core_date }}")
+            [[ -n "${{ github.event.client_payload.core_timestamp }}" ]] && ARGS+=(--core-timestamp "${{ github.event.client_payload.core_timestamp }}")
+            node scripts/update-version-metadata.mjs "${ARGS[@]}"
+          elif [[ "${{ github.event_name }}" == "schedule" || ( "${{ inputs.update_mode }}" == "core-engine-sync" && ( -z "${{ inputs.version }}" || "${{ inputs.version }}" == "auto" ) ) ]]; then
+            node scripts/auto-sync-core.mjs
+          else
+            ARGS=(--mode "${{ inputs.update_mode }}" --version "${{ inputs.version }}")
+            [[ -n "${{ inputs.release_date }}" ]] && ARGS+=(--date "${{ inputs.release_date }}")
+            node scripts/update-version-metadata.mjs "${ARGS[@]}"
+          fi
+
+      - name: Validate updated site before publishing
+        run: node scripts/validate-site.mjs
+
+      - name: Squash onto single clean history-free commit
+        id: commit
+        run: |
+          git config user.name "ragnarok-release-bot"
+          git config user.email "ragnarok-bot@users.noreply.github.com"
+          git add data/versions.json index.html assets/js/main.js sitemap.xml llms.txt llms-full.txt
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git reset
+            git checkout --orphan clean-main
+            git add -A
+            git commit -m "RAGNAROK Official Site"
+            git branch -M clean-main main
+            git push --force origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy-updated-build:
+    needs: update-metadata
+    if: needs.update-metadata.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout updated site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate HTML, SEO, Themes, Links & Privacy Guardrails
+        run: node scripts/validate-site.mjs
+
+      - name: Stage public static site bundle
+        run: |
+          mkdir -p _site
+          cp index.html favicon.ico site.webmanifest robots.txt sitemap.xml llms.txt llms-full.txt install.ps1 install.sh _site/
+          cp -r assets data _site/
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy-updated-site:
+    needs: deploy-updated-build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  cleanup-history:
+    needs: deploy-updated-site
+    if: always() && needs.deploy-updated-site.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prune previous deployments & workflow runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REPO="${{ github.repository }}"
+          LIVE_DID="$(gh api "repos/$REPO/deployments?environment=github-pages&per_page=1" --jq '.[0].id // empty')"
+          for DID in $(gh api "repos/$REPO/deployments?per_page=100" --paginate --jq '.[].id'); do
+            if [[ -n "$LIVE_DID" && "$DID" == "$LIVE_DID" ]]; then
+              continue
+            fi
+            gh api -X POST "repos/$REPO/deployments/$DID/statuses" -f state=inactive >/dev/null 2>&1 || true
+            gh api -X DELETE "repos/$REPO/deployments/$DID" >/dev/null 2>&1 || true
+          done
+          for RID in $(gh api "repos/$REPO/actions/runs?per_page=100" --paginate --jq ".workflow_runs[] | select(.id != ${GITHUB_RUN_ID}) | .id"); do
+            gh api -X DELETE "repos/$REPO/actions/runs/$RID" >/dev/null 2>&1 || true
+          done
+
+  prune-noop-schedule-runs:
+    needs: update-metadata
+    if: always() && needs.update-metadata.result == 'success' && needs.update-metadata.outputs.changed == 'false' && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prune prior no-op scheduled sync runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REPO="${{ github.repository }}"
+          for RID in $(gh api "repos/$REPO/actions/runs?per_page=100" --paginate --jq ".workflow_runs[] | select(.name == \"Sync Verified Version Metadata\" and .id != ${GITHUB_RUN_ID}) | .id"); do
+            gh api -X DELETE "repos/$REPO/actions/runs/$RID" >/dev/null 2>&1 || true
+          done

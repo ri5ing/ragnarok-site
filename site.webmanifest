@@ -1,0 +1,22 @@
+{
+  "name": "RAGNAROK — Autonomous AI-Powered CTF Tool",
+  "short_name": "RAGNAROK",
+  "description": "Official website for RAGNAROK, an autonomous CTF CLI, TUI, and Web security tool powered by OpenCode Core Engine.",
+  "start_url": "/ragnarok-site/",
+  "scope": "/ragnarok-site/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#d90429",
+  "icons": [
+    {
+      "src": "./assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/brand/ragnarok-logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}
